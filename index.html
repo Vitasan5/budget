@@ -1230,6 +1230,42 @@ data.weekly=[];
 }
 
 
+/* =====================================================
+   ОДНОРАЗОВОЕ УДАЛЕНИЕ СТАРОЙ ТЕСТОВОЙ ЗАПИСИ 350 ₽
+   
+   Удаляется только одна запись на 350 ₽
+   именно из раздела "Расходы за неделю".
+   
+   После первого выполнения ставится отметка,
+   поэтому будущие записи на 350 ₽ удаляться не будут.
+===================================================== */
+
+if(!localStorage.getItem("myBudgetOld350Removed")){
+
+const oldTestIndex=
+data.weekly.findIndex(
+item=>Number(item.amount)===350
+);
+
+if(oldTestIndex!==-1){
+
+data.weekly.splice(oldTestIndex,1);
+
+localStorage.setItem(
+"myBudgetData",
+JSON.stringify(data)
+);
+
+}
+
+localStorage.setItem(
+"myBudgetOld350Removed",
+"1"
+);
+
+}
+
+
 const SAFE_BALANCE=40000;
 
 let currentMonth=new Date();
