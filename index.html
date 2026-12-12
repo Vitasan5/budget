@@ -650,7 +650,7 @@ padding-right:10px
 
 <div class="credit-text">Несгораемый остаток</div>
 
-<div class="credit-safe-value">40 000 ₽</div>
+<div class="credit-safe-value" id="safeBalanceHome">40 000 ₽</div>
 
 <div class="credit-text" id="creditAvailable"></div>
 
@@ -1076,13 +1076,22 @@ padding-right:10px
 
 <div class="card-title">Несгораемый остаток</div>
 
-<div style="font-size:32px;font-weight:800">
+<div style="font-size:32px;font-weight:800" id="safeBalanceDisplay">
 40 000 ₽
 </div>
 
 <div class="credit-text">
 Эта сумма должна оставаться на балансе после основных и дополнительных доходов и расходов.
 </div>
+
+<div class="form-group" style="margin-top:15px">
+<label>Несгораемый остаток</label>
+<input type="number" inputmode="decimal" id="safeBalanceInput" placeholder="40000">
+</div>
+
+<button class="primary-button" onclick="saveSafeBalance()">
+Сохранить несгораемый остаток
+</button>
 
 <div id="creditStatus" style="margin-top:15px;font-weight:700"></div>
 
@@ -1266,7 +1275,16 @@ localStorage.setItem(
 }
 
 
-const SAFE_BALANCE=40000;
+/* =====================================================
+   НЕСГОРАЕМЫЙ ОСТАТОК
+===================================================== */
+
+let SAFE_BALANCE=Number(data.safeBalance);
+
+if(!Number.isFinite(SAFE_BALANCE)||SAFE_BALANCE<0){
+SAFE_BALANCE=40000;
+data.safeBalance=SAFE_BALANCE;
+}
 
 let currentMonth=new Date();
 currentMonth.setDate(1);
@@ -2553,6 +2571,25 @@ document.getElementById(
 ).textContent=
 formatMoney(data.creditDebt);
 
+const safeBalanceDisplay=
+document.getElementById(
+"safeBalanceDisplay"
+);
+
+if(safeBalanceDisplay){
+safeBalanceDisplay.textContent=
+formatMoney(SAFE_BALANCE);
+}
+
+const safeBalanceHome=
+document.getElementById(
+"safeBalanceHome"
+);
+
+if(safeBalanceHome){
+safeBalanceHome.textContent=
+formatMoney(SAFE_BALANCE);
+}
 
 const aboveSafe=
 result.balance-SAFE_BALANCE;
@@ -2628,6 +2665,38 @@ saveData();
 
 document.getElementById(
 "creditDebtInput"
+).value="";
+
+updateAll();
+
+}
+
+
+/* Редактирование несгораемого остатка */
+function saveSafeBalance(){
+
+const amount=
+Number(
+document.getElementById(
+"safeBalanceInput"
+).value
+);
+
+if(isNaN(amount)||amount<0){
+
+alert("Укажи корректную сумму.");
+
+return;
+
+}
+
+SAFE_BALANCE=amount;
+data.safeBalance=amount;
+
+saveData();
+
+document.getElementById(
+"safeBalanceInput"
 ).value="";
 
 updateAll();
@@ -2779,6 +2848,20 @@ data.creditDebt=160000;
 }
 
 
+/* Если в старой резервной копии
+   ещё нет несгораемого остатка */
+if(data.safeBalance===undefined){
+data.safeBalance=40000;
+}
+
+SAFE_BALANCE=Number(data.safeBalance);
+
+if(!Number.isFinite(SAFE_BALANCE)||SAFE_BALANCE<0){
+SAFE_BALANCE=40000;
+data.safeBalance=SAFE_BALANCE;
+}
+
+
 saveData();
 
 updateAll();
@@ -2826,8 +2909,11 @@ main:[],
 extra:[],
 daily:[],
 weekly:[],
-creditDebt:160000
+creditDebt:160000,
+safeBalance:40000
 };
+
+SAFE_BALANCE=40000;
 
 saveData();
 
