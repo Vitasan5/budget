@@ -8,381 +8,2907 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%237256a3'/%3E%3Crect x='35' y='60' width='122' height='90' rx='18' fill='%23fff'/%3E%3Cpath d='M48 72c0-15 12-27 27-27h72c14 0 25 11 25 25v10H70c-14 0-22 8-22 20V72z' fill='%23ede6fa'/%3E%3Ccircle cx='126' cy='106' r='10' fill='%237256a3'/%3E%3Cpath d='M57 123h48' stroke='%237256a3' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%237256a3'/%3E%3Crect x='35' y='60' width='122' height='90' rx='18' fill='%23fff'/%3E%3Cpath d='M48 72c0-15 12-27 27-27h72c14 0 25 11 25 25v10H70c-14 0-22 8-22 20V72z' fill='%23ede6fa'/%3E%3Ccircle cx='126' cy='106' r='10' fill='%237256a3'/%3E%3Cpath d='M57 123h48' stroke='%237256a3' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+
 <style>
-:root{--bg:#f5f2fb;--card:#fff;--text:#25232a;--muted:#817d89;--accent:#ede6fa;--accent-dark:#7256a3;--green:#2e9b65;--green-bg:#e9f7ef;--red:#d84c4c;--red-bg:#fdecec;--orange:#d78a28;--orange-bg:#fff4df;--border:#ebe8ef;--radius:18px}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer}
-.app{width:100%;max-width:700px;margin:0 auto;min-height:100vh;padding-bottom:90px}
-.header{padding:22px 18px 12px}.logo{font-size:24px;font-weight:800}.header-month{color:var(--muted);font-size:14px;margin-top:4px}
-.screen{display:none;padding:0 16px}.screen.active{display:block}
-.card{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(50,40,70,.05)}
-.card-title{font-size:15px;font-weight:700;margin-bottom:12px}
-.month-selector{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.month-selector button{border:0;background:#fff;width:42px;height:42px;border-radius:12px;font-size:20px}
-.month-name{font-weight:700;font-size:16px}
-.balance-card{background:linear-gradient(135deg,#fff,#f7f2ff);text-align:center;padding:25px 18px}
-.balance-label{color:var(--muted);font-size:14px}.balance-value{font-size:38px;font-weight:800;margin-top:7px}.balance-value.positive{color:var(--green)}.balance-value.negative{color:var(--red)}
-.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.summary-box{border-radius:15px;padding:16px}.summary-box.income{background:var(--green-bg)}.summary-box.expense{background:var(--red-bg)}.summary-label{font-size:13px;color:var(--muted)}.summary-value{font-size:22px;font-weight:800;margin-top:7px}.income .summary-value{color:var(--green)}.expense .summary-value{color:var(--red)}
-.credit-card{background:var(--orange-bg)}.credit-title{font-size:15px;font-weight:700;margin-bottom:8px}.credit-debt{font-size:28px;font-weight:800;color:var(--orange)}.credit-text{color:var(--muted);font-size:12px;line-height:1.4;margin-top:6px}.credit-safe{margin-top:13px;padding-top:13px;border-top:1px solid rgba(150,120,50,.15)}.credit-safe-value{font-size:19px;font-weight:800}
-.daily-card{background:#fff}.daily-value{font-size:27px;font-weight:800}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.menu-button{border:0;background:#fff;border-radius:16px;padding:17px 10px;text-align:left;box-shadow:0 3px 14px rgba(50,40,70,.04)}.menu-icon{font-size:23px;margin-bottom:9px}.menu-title{font-weight:700;font-size:14px}.menu-description{color:var(--muted);font-size:11px;margin-top:4px}
-.page-title{font-size:24px;font-weight:800;margin:5px 0 8px}.page-subtitle{color:var(--muted);font-size:13px;margin-bottom:18px}
-.type-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:15px}.type-button{height:45px;border:1px solid var(--border);background:#faf9fc;border-radius:12px;font-weight:700;color:var(--muted)}.type-button.active.income{background:var(--green-bg);color:var(--green);border-color:#ccebd9}.type-button.active.expense{background:var(--red-bg);color:var(--red);border-color:#f2cccc}
-.form-card{margin-bottom:18px}.form-group{margin-bottom:12px}.form-group label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.form-group input,.form-group select{width:100%;height:48px;border:1px solid var(--border);border-radius:13px;padding:0 13px;background:#faf9fc;color:var(--text);outline:none}.form-group input:focus,.form-group select:focus{border-color:var(--accent-dark);background:#fff}.primary-button{width:100%;border:0;border-radius:13px;height:49px;background:var(--accent-dark);color:#fff;font-weight:700}
-.entry{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--border)}.entry:last-child{border-bottom:0}.entry-date{width:50px;flex-shrink:0;font-size:12px;color:var(--muted)}.entry-info{flex:1;min-width:0}.entry-description{font-size:14px;font-weight:600;overflow-wrap:anywhere}.entry-amount{font-weight:800;white-space:nowrap;font-size:14px}.entry-amount.income{color:var(--green)}.entry-amount.expense{color:var(--red)}.entry-delete{width:32px;height:32px;flex-shrink:0;border:0;background:var(--red-bg);color:var(--red);border-radius:9px}
-.list-summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.list-summary-title{font-size:15px;font-weight:800}.list-summary-value{font-size:15px;font-weight:800}
-.daily-total-card{text-align:center;padding:24px 15px}.daily-total{font-size:38px;font-weight:800}.daily-total.positive{color:var(--green)}.daily-total.negative{color:var(--red)}.daily-entry{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--border)}.daily-entry:last-child{border-bottom:0}.daily-entry-date{color:var(--muted);font-size:12px;width:48px}.daily-entry-description{flex:1;font-size:14px}.daily-entry-amount{font-weight:800}
-.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
-.secondary-button{width:100%;height:46px;border:1px solid var(--border);background:#fff;border-radius:12px;font-weight:700;margin-top:9px}.danger-button{color:var(--red);border-color:#f2cccc}
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:700px;height:70px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;z-index:100}.nav-button{flex:1;border:0;background:transparent;color:var(--muted);font-size:11px}.nav-button.active{color:var(--accent-dark);font-weight:700}.nav-icon{font-size:20px;display:block;margin-bottom:3px}
-@media(min-width:700px){.app{padding-left:10px;padding-right:10px}}
+:root{
+--bg:#f5f2fb;
+--card:#fff;
+--text:#25232a;
+--muted:#817d89;
+--accent:#ede6fa;
+--accent-dark:#7256a3;
+--green:#2e9b65;
+--green-bg:#e9f7ef;
+--red:#d84c4c;
+--red-bg:#fdecec;
+--orange:#d78a28;
+--orange-bg:#fff4df;
+--border:#ebe8ef;
+--radius:18px
+}
+
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif
+}
+
+button,input,select{
+font:inherit
+}
+
+button{
+cursor:pointer
+}
+
+.app{
+width:100%;
+max-width:700px;
+margin:0 auto;
+min-height:100vh;
+padding-bottom:90px
+}
+
+.header{
+padding:22px 18px 12px
+}
+
+.logo{
+font-size:24px;
+font-weight:800
+}
+
+.header-month{
+color:var(--muted);
+font-size:14px;
+margin-top:4px
+}
+
+.screen{
+display:none;
+padding:0 16px
+}
+
+.screen.active{
+display:block
+}
+
+.card{
+background:var(--card);
+border-radius:var(--radius);
+padding:18px;
+margin-bottom:14px;
+box-shadow:0 4px 18px rgba(50,40,70,.05)
+}
+
+.card-title{
+font-size:15px;
+font-weight:700;
+margin-bottom:12px
+}
+
+.month-selector{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:15px
+}
+
+.month-selector button{
+border:0;
+background:#fff;
+width:42px;
+height:42px;
+border-radius:12px;
+font-size:20px
+}
+
+.month-name{
+font-weight:700;
+font-size:16px
+}
+
+.balance-card{
+background:linear-gradient(135deg,#fff,#f7f2ff);
+text-align:center;
+padding:25px 18px
+}
+
+.balance-label{
+color:var(--muted);
+font-size:14px
+}
+
+.balance-value{
+font-size:38px;
+font-weight:800;
+margin-top:7px
+}
+
+.balance-value.positive{
+color:var(--green)
+}
+
+.balance-value.negative{
+color:var(--red)
+}
+
+.summary-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-bottom:14px
+}
+
+.summary-box{
+border-radius:15px;
+padding:16px
+}
+
+.summary-box.income{
+background:var(--green-bg)
+}
+
+.summary-box.expense{
+background:var(--red-bg)
+}
+
+.summary-label{
+font-size:13px;
+color:var(--muted)
+}
+
+.summary-value{
+font-size:22px;
+font-weight:800;
+margin-top:7px
+}
+
+.income .summary-value{
+color:var(--green)
+}
+
+.expense .summary-value{
+color:var(--red)
+}
+
+/* Небольшой список недель внутри общего блока расходов */
+.week-summary{
+margin-top:10px;
+padding-top:10px;
+border-top:1px solid rgba(216,76,76,.15)
+}
+
+.week-summary-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+font-size:12px;
+margin-top:6px
+}
+
+.week-summary-row:first-child{
+margin-top:0
+}
+
+.week-summary-name{
+color:var(--muted)
+}
+
+.week-summary-value{
+font-weight:700;
+color:var(--red);
+white-space:nowrap
+}
+
+.credit-card{
+background:var(--orange-bg)
+}
+
+/* Блок кредитки на главной теперь кликабельный */
+.credit-card.clickable{
+cursor:pointer
+}
+
+.credit-title{
+font-size:15px;
+font-weight:700;
+margin-bottom:8px
+}
+
+.credit-debt{
+font-size:28px;
+font-weight:800;
+color:var(--orange)
+}
+
+.credit-text{
+color:var(--muted);
+font-size:12px;
+line-height:1.4;
+margin-top:6px
+}
+
+.credit-safe{
+margin-top:13px;
+padding-top:13px;
+border-top:1px solid rgba(150,120,50,.15)
+}
+
+.credit-safe-value{
+font-size:19px;
+font-weight:800
+}
+
+.daily-card{
+background:#fff
+}
+
+.daily-value{
+font-size:27px;
+font-weight:800
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:11px
+}
+
+.menu-button{
+border:0;
+background:#fff;
+border-radius:16px;
+padding:17px 10px;
+text-align:left;
+box-shadow:0 3px 14px rgba(50,40,70,.04)
+}
+
+.menu-icon{
+font-size:23px;
+margin-bottom:9px
+}
+
+.menu-title{
+font-weight:700;
+font-size:14px
+}
+
+.menu-description{
+color:var(--muted);
+font-size:11px;
+margin-top:4px
+}
+
+.page-title{
+font-size:24px;
+font-weight:800;
+margin:5px 0 8px
+}
+
+.page-subtitle{
+color:var(--muted);
+font-size:13px;
+margin-bottom:18px
+}
+
+.type-switch{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-bottom:15px
+}
+
+.type-button{
+height:45px;
+border:1px solid var(--border);
+background:#faf9fc;
+border-radius:12px;
+font-weight:700;
+color:var(--muted)
+}
+
+.type-button.active.income{
+background:var(--green-bg);
+color:var(--green);
+border-color:#ccebd9
+}
+
+.type-button.active.expense{
+background:var(--red-bg);
+color:var(--red);
+border-color:#f2cccc
+}
+
+.form-card{
+margin-bottom:18px
+}
+
+.form-group{
+margin-bottom:12px
+}
+
+.form-group label{
+display:block;
+font-size:12px;
+color:var(--muted);
+margin-bottom:6px
+}
+
+.form-group input,
+.form-group select{
+width:100%;
+height:48px;
+border:1px solid var(--border);
+border-radius:13px;
+padding:0 13px;
+background:#faf9fc;
+color:var(--text);
+outline:none
+}
+
+.form-group input:focus,
+.form-group select:focus{
+border-color:var(--accent-dark);
+background:#fff
+}
+
+.primary-button{
+width:100%;
+border:0;
+border-radius:13px;
+height:49px;
+background:var(--accent-dark);
+color:#fff;
+font-weight:700
+}
+
+.entry{
+display:flex;
+align-items:center;
+gap:10px;
+padding:14px 0;
+border-bottom:1px solid var(--border)
+}
+
+.entry:last-child{
+border-bottom:0
+}
+
+.entry-date{
+width:50px;
+flex-shrink:0;
+font-size:12px;
+color:var(--muted)
+}
+
+.entry-info{
+flex:1;
+min-width:0
+}
+
+.entry-description{
+font-size:14px;
+font-weight:600;
+overflow-wrap:anywhere
+}
+
+.entry-amount{
+font-weight:800;
+white-space:nowrap;
+font-size:14px
+}
+
+.entry-amount.income{
+color:var(--green)
+}
+
+.entry-amount.expense{
+color:var(--red)
+}
+
+.entry-delete{
+width:32px;
+height:32px;
+flex-shrink:0;
+border:0;
+background:var(--red-bg);
+color:var(--red);
+border-radius:9px
+}
+
+.list-summary{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:8px
+}
+
+.list-summary-title{
+font-size:15px;
+font-weight:800
+}
+
+.list-summary-value{
+font-size:15px;
+font-weight:800
+}
+
+.daily-total-card{
+text-align:center;
+padding:24px 15px
+}
+
+.daily-total{
+font-size:38px;
+font-weight:800
+}
+
+.daily-total.positive{
+color:var(--green)
+}
+
+.daily-total.negative{
+color:var(--red)
+}
+
+.daily-entry{
+display:flex;
+align-items:center;
+gap:10px;
+padding:13px 0;
+border-bottom:1px solid var(--border)
+}
+
+.daily-entry:last-child{
+border-bottom:0
+}
+
+.daily-entry-date{
+color:var(--muted);
+font-size:12px;
+width:48px
+}
+
+.daily-entry-description{
+flex:1;
+font-size:14px
+}
+
+.daily-entry-amount{
+font-weight:800
+}
+
+.empty{
+text-align:center;
+padding:25px 10px;
+color:var(--muted);
+font-size:13px
+}
+
+.secondary-button{
+width:100%;
+height:46px;
+border:1px solid var(--border);
+background:#fff;
+border-radius:12px;
+font-weight:700;
+margin-top:9px
+}
+
+.danger-button{
+color:var(--red);
+border-color:#f2cccc
+}
+
+/* Недели */
+.week-card{
+background:#fff
+}
+
+.week-card-title{
+font-size:16px;
+font-weight:800;
+margin-bottom:4px
+}
+
+.week-card-total{
+font-size:24px;
+font-weight:800;
+color:var(--red);
+margin-bottom:10px
+}
+
+.week-empty{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:8px 0 2px
+}
+
+.week-form{
+margin-bottom:14px
+}
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:700px;
+height:70px;
+background:rgba(255,255,255,.96);
+backdrop-filter:blur(12px);
+border-top:1px solid var(--border);
+display:flex;
+z-index:100
+}
+
+.nav-button{
+flex:1;
+border:0;
+background:transparent;
+color:var(--muted);
+font-size:11px
+}
+
+.nav-button.active{
+color:var(--accent-dark);
+font-weight:700
+}
+
+.nav-icon{
+font-size:20px;
+display:block;
+margin-bottom:3px
+}
+
+@media(min-width:700px){
+.app{
+padding-left:10px;
+padding-right:10px
+}
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <header class="header">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-<div><div class="logo">Мой бюджет</div><div class="header-month" id="headerMonth"></div></div>
+<div>
+<div class="logo">Мой бюджет</div>
+<div class="header-month" id="headerMonth"></div>
+</div>
+
 <button onclick="openScreen('settings')" aria-label="Настройки" style="border:0;background:#fff;width:42px;height:42px;border-radius:12px;font-size:21px;box-shadow:0 3px 12px rgba(50,40,70,.06)">⚙️</button>
 </div>
 </header>
 
+
+<!-- =========================
+     ГЛАВНАЯ
+========================= -->
+
 <section class="screen active" id="screen-home">
-<div class="month-selector"><button onclick="changeMonth(-1)">‹</button><div class="month-name" id="homeMonth"></div><button onclick="changeMonth(1)">›</button></div>
-<div class="card balance-card"><div class="balance-label">Баланс за месяц</div><div class="balance-value" id="balanceValue">0 ₽</div></div>
+
+<div class="month-selector">
+<button onclick="changeMonth(-1)">‹</button>
+<div class="month-name" id="homeMonth"></div>
+<button onclick="changeMonth(1)">›</button>
+</div>
+
+<div class="card balance-card">
+<div class="balance-label">Баланс за месяц</div>
+<div class="balance-value" id="balanceValue">0 ₽</div>
+</div>
+
 <div class="summary-grid">
-<div class="summary-box income"><div class="summary-label">Доходы</div><div class="summary-value" id="incomeValue">0 ₽</div></div>
-<div class="summary-box expense"><div class="summary-label">Расходы</div><div class="summary-value" id="expenseValue">0 ₽</div></div>
+
+<div class="summary-box income">
+<div class="summary-label">Доходы</div>
+<div class="summary-value" id="incomeValue">0 ₽</div>
 </div>
-<div class="card credit-card">
-<div class="credit-title">💳 Кредитка</div><div class="credit-debt" id="creditDebt">160 000 ₽</div>
+
+<div class="summary-box expense">
+<div class="summary-label">Расходы</div>
+<div class="summary-value" id="expenseValue">0 ₽</div>
+
+<!-- Здесь только суммы по неделям -->
+<div class="week-summary" id="homeWeekSummary"></div>
+
+</div>
+
+</div>
+
+
+<!-- Кредитка.
+     Теперь по нажатию открывается страница кредитки. -->
+<div class="card credit-card clickable" onclick="openScreen('credit')">
+
+<div class="credit-title">💳 Кредитка</div>
+
+<div class="credit-debt" id="creditDebt">160 000 ₽</div>
+
 <div class="credit-text">Текущий долг по кредитной карте</div>
-<div class="credit-safe"><div class="credit-text">Несгораемый остаток</div><div class="credit-safe-value">40 000 ₽</div><div class="credit-text" id="creditAvailable"></div></div>
+
+<div class="credit-safe">
+
+<div class="credit-text">Несгораемый остаток</div>
+
+<div class="credit-safe-value">40 000 ₽</div>
+
+<div class="credit-text" id="creditAvailable"></div>
+
 </div>
-<div class="card daily-card"><div class="card-title">🛒 Повседневные расходы</div><div class="daily-value" id="homeDaily">0 ₽</div><div class="credit-text">Не учитываются в общем балансе</div></div>
+
+</div>
+
+
+<div class="card daily-card">
+
+<div class="card-title">🛒 Повседневные расходы</div>
+
+<div class="daily-value" id="homeDaily">0 ₽</div>
+
+<div class="credit-text">Не учитываются в общем балансе</div>
+
+</div>
+
+
+<!-- На главной теперь нет отдельной кнопки Кредитка -->
 <div class="menu-grid">
-<button class="menu-button" onclick="openScreen('main')"><div class="menu-icon">💰</div><div class="menu-title">Основные</div><div class="menu-description">Основные доходы и расходы</div></button>
-<button class="menu-button" onclick="openScreen('extra')"><div class="menu-icon">➕</div><div class="menu-title">Дополнительные</div><div class="menu-description">Доп. доходы и расходы</div></button>
-<button class="menu-button" onclick="openScreen('daily')"><div class="menu-icon">🛒</div><div class="menu-title">Повседневные</div><div class="menu-description">Отдельная история расходов</div></button>
-<button class="menu-button" onclick="openScreen('credit')"><div class="menu-icon">💳</div><div class="menu-title">Кредитка</div><div class="menu-description">Долг и несгораемый остаток</div></button>
+
+<button class="menu-button" onclick="openScreen('main')">
+<div class="menu-icon">💰</div>
+<div class="menu-title">Основные</div>
+<div class="menu-description">Основные доходы и расходы</div>
+</button>
+
+<button class="menu-button" onclick="openScreen('extra')">
+<div class="menu-icon">➕</div>
+<div class="menu-title">Дополнительные</div>
+<div class="menu-description">Доп. доходы и расходы</div>
+</button>
+
+<button class="menu-button" onclick="openScreen('daily')">
+<div class="menu-icon">🛒</div>
+<div class="menu-title">Повседневные</div>
+<div class="menu-description">Отдельная история расходов</div>
+</button>
+
+<button class="menu-button" onclick="openScreen('weekly')">
+<div class="menu-icon">📅</div>
+<div class="menu-title">Расходы за неделю</div>
+<div class="menu-description">Расходы по неделям</div>
+</button>
+
 </div>
+
 </section>
+
+
+<!-- =========================
+     ОСНОВНЫЕ
+========================= -->
 
 <section class="screen" id="screen-main">
-<div class="page-title">Основные</div><div class="page-subtitle">Доходы и расходы за выбранный месяц</div>
-<div class="type-switch"><button class="type-button income active" id="mainIncomeButton" onclick="setMainType('income')">Доход</button><button class="type-button expense" id="mainExpenseButton" onclick="setMainType('expense')">Расход</button></div>
-<div class="card form-card">
-<div class="form-group"><label>Дата</label><input type="date" id="mainDate"></div>
-<div class="form-group"><label>Сумма</label><input type="number" inputmode="decimal" id="mainAmount" placeholder="0"></div>
-<div class="form-group"><label>За что</label><input type="text" id="mainDescription" placeholder="Например: зарплата"></div>
-<button class="primary-button" onclick="addMainEntry()" id="mainAddButton">Добавить доход</button>
+
+<div class="page-title">Основные</div>
+<div class="page-subtitle">Доходы и расходы за выбранный месяц</div>
+
+<div class="type-switch">
+
+<button class="type-button income active" id="mainIncomeButton" onclick="setMainType('income')">
+Доход
+</button>
+
+<button class="type-button expense" id="mainExpenseButton" onclick="setMainType('expense')">
+Расход
+</button>
+
 </div>
+
+<div class="card form-card">
+
+<div class="form-group">
+<label>Дата</label>
+<input type="date" id="mainDate">
+</div>
+
+<div class="form-group">
+<label>Сумма</label>
+<input type="number" inputmode="decimal" id="mainAmount" placeholder="0">
+</div>
+
+<div class="form-group">
+<label>За что</label>
+<input type="text" id="mainDescription" placeholder="Например: зарплата">
+</div>
+
+<button class="primary-button" onclick="addMainEntry()" id="mainAddButton">
+Добавить доход
+</button>
+
+</div>
+
 <div class="card" id="mainList"></div>
+
 </section>
+
+
+<!-- =========================
+     ДОПОЛНИТЕЛЬНЫЕ
+========================= -->
 
 <section class="screen" id="screen-extra">
-<div class="page-title">Дополнительные</div><div class="page-subtitle">Разовые доходы и расходы</div>
-<div class="type-switch"><button class="type-button income active" id="extraIncomeButton" onclick="setExtraType('income')">Доход</button><button class="type-button expense" id="extraExpenseButton" onclick="setExtraType('expense')">Расход</button></div>
-<div class="card form-card">
-<div class="form-group"><label>Дата</label><input type="date" id="extraDate"></div>
-<div class="form-group"><label>Сумма</label><input type="number" inputmode="decimal" id="extraAmount" placeholder="0"></div>
-<div class="form-group"><label>За что</label><input type="text" id="extraDescription" placeholder="Например: подработка"></div>
-<button class="primary-button" onclick="addExtraEntry()" id="extraAddButton">Добавить доход</button>
+
+<div class="page-title">Дополнительные</div>
+<div class="page-subtitle">Разовые доходы и расходы</div>
+
+<div class="type-switch">
+
+<button class="type-button income active" id="extraIncomeButton" onclick="setExtraType('income')">
+Доход
+</button>
+
+<button class="type-button expense" id="extraExpenseButton" onclick="setExtraType('expense')">
+Расход
+</button>
+
 </div>
+
+<div class="card form-card">
+
+<div class="form-group">
+<label>Дата</label>
+<input type="date" id="extraDate">
+</div>
+
+<div class="form-group">
+<label>Сумма</label>
+<input type="number" inputmode="decimal" id="extraAmount" placeholder="0">
+</div>
+
+<div class="form-group">
+<label>За что</label>
+<input type="text" id="extraDescription" placeholder="Например: подработка">
+</div>
+
+<button class="primary-button" onclick="addExtraEntry()" id="extraAddButton">
+Добавить доход
+</button>
+
+</div>
+
 <div class="card" id="extraList"></div>
+
 </section>
+
+
+<!-- =========================
+     ПОВСЕДНЕВНЫЕ
+========================= -->
 
 <section class="screen" id="screen-daily">
-<div class="page-title">Повседневные расходы</div><div class="page-subtitle">Отдельная история. В общий баланс не входит.</div>
-<div class="card daily-total-card"><div class="balance-label">Текущая сумма</div><div class="daily-total" id="dailyTotal">0 ₽</div></div>
-<div class="card form-card">
-<div class="form-group"><label>Сумма</label><input type="number" inputmode="decimal" id="dailyAmount" placeholder="-350 или +500"></div>
-<div class="form-group"><label>За что</label><input type="text" id="dailyDescription" placeholder="Магазин, кофе, возврат..."></div>
-<button class="primary-button" onclick="addDailyEntry()">Добавить запись</button>
+
+<div class="page-title">Повседневные расходы</div>
+
+<div class="page-subtitle">
+Отдельная история. В общий баланс не входит.
 </div>
-<div class="card"><div id="dailyList"></div></div>
+
+<div class="card daily-total-card">
+
+<div class="balance-label">Текущая сумма</div>
+
+<div class="daily-total" id="dailyTotal">0 ₽</div>
+
+</div>
+
+<div class="card form-card">
+
+<div class="form-group">
+<label>Сумма</label>
+<input type="number" inputmode="decimal" id="dailyAmount" placeholder="-350 или +500">
+</div>
+
+<div class="form-group">
+<label>За что</label>
+<input type="text" id="dailyDescription" placeholder="Магазин, кофе, возврат...">
+</div>
+
+<button class="primary-button" onclick="addDailyEntry()">
+Добавить запись
+</button>
+
+</div>
+
+<div class="card">
+<div id="dailyList"></div>
+</div>
+
 </section>
+
+
+<!-- =========================
+     НЕДЕЛИ
+========================= -->
+
+<section class="screen" id="screen-weekly">
+
+<div class="page-title">Расходы за неделю</div>
+
+<div class="page-subtitle">
+Расходы по неделям за выбранный месяц
+</div>
+
+
+<!-- Неделя 1 -->
+<div class="card week-card">
+
+<div class="week-card-title">Первая неделя</div>
+
+<div class="week-card-total" id="weekTotal1">0 ₽</div>
+
+<div class="card week-form">
+
+<div class="form-group">
+<label>Дата</label>
+<input type="date" id="weekDate1">
+</div>
+
+<div class="form-group">
+<label>Сумма</label>
+<input type="number" inputmode="decimal" id="weekAmount1" placeholder="0">
+</div>
+
+<div class="form-group">
+<label>За что</label>
+<input type="text" id="weekDescription1" placeholder="Например: продукты">
+</div>
+
+<button class="primary-button" onclick="addWeeklyEntry(1)">
+Добавить расход
+</button>
+
+</div>
+
+<div id="weekList1"></div>
+
+</div>
+
+
+<!-- Неделя 2 -->
+<div class="card week-card">
+
+<div class="week-card-title">Вторая неделя</div>
+
+<div class="week-card-total" id="weekTotal2">0 ₽</div>
+
+<div class="card week-form">
+
+<div class="form-group">
+<label>Дата</label>
+<input type="date" id="weekDate2">
+</div>
+
+<div class="form-group">
+<label>Сумма</label>
+<input type="number" inputmode="decimal" id="weekAmount2" placeholder="0">
+</div>
+
+<div class="form-group">
+<label>За что</label>
+<input type="text" id="weekDescription2" placeholder="Например: продукты">
+</div>
+
+<button class="primary-button" onclick="addWeeklyEntry(2)">
+Добавить расход
+</button>
+
+</div>
+
+<div id="weekList2"></div>
+
+</div>
+
+
+<!-- Неделя 3 -->
+<div class="card week-card">
+
+<div class="week-card-title">Третья неделя</div>
+
+<div class="week-card-total" id="weekTotal3">0 ₽</div>
+
+<div class="card week-form">
+
+<div class="form-group">
+<label>Дата</label>
+<input type="date" id="weekDate3">
+</div>
+
+<div class="form-group">
+<label>Сумма</label>
+<input type="number" inputmode="decimal" id="weekAmount3" placeholder="0">
+</div>
+
+<div class="form-group">
+<label>За что</label>
+<input type="text" id="weekDescription3" placeholder="Например: продукты">
+</div>
+
+<button class="primary-button" onclick="addWeeklyEntry(3)">
+Добавить расход
+</button>
+
+</div>
+
+<div id="weekList3"></div>
+
+</div>
+
+
+<!-- Неделя 4 -->
+<div class="card week-card">
+
+<div class="week-card-title">Четвёртая неделя</div>
+
+<div class="week-card-total" id="weekTotal4">0 ₽</div>
+
+<div class="card week-form">
+
+<div class="form-group">
+<label>Дата</label>
+<input type="date" id="weekDate4">
+</div>
+
+<div class="form-group">
+<label>Сумма</label>
+<input type="number" inputmode="decimal" id="weekAmount4" placeholder="0">
+</div>
+
+<div class="form-group">
+<label>За что</label>
+<input type="text" id="weekDescription4" placeholder="Например: продукты">
+</div>
+
+<button class="primary-button" onclick="addWeeklyEntry(4)">
+Добавить расход
+</button>
+
+</div>
+
+<div id="weekList4"></div>
+
+</div>
+
+
+<!-- Неделя 5 -->
+<div class="card week-card">
+
+<div class="week-card-title">Пятая неделя</div>
+
+<div class="week-card-total" id="weekTotal5">0 ₽</div>
+
+<div class="card week-form">
+
+<div class="form-group">
+<label>Дата</label>
+<input type="date" id="weekDate5">
+</div>
+
+<div class="form-group">
+<label>Сумма</label>
+<input type="number" inputmode="decimal" id="weekAmount5" placeholder="0">
+</div>
+
+<div class="form-group">
+<label>За что</label>
+<input type="text" id="weekDescription5" placeholder="Например: продукты">
+</div>
+
+<button class="primary-button" onclick="addWeeklyEntry(5)">
+Добавить расход
+</button>
+
+</div>
+
+<div id="weekList5"></div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     КРЕДИТКА
+========================= -->
 
 <section class="screen" id="screen-credit">
-<div class="page-title">Кредитка</div><div class="page-subtitle">Контроль долга и несгораемого остатка</div>
-<div class="card credit-card"><div class="credit-title">Текущий долг</div><div class="credit-debt" id="creditDebtPage">160 000 ₽</div><div class="credit-text">Эта сумма не изменяется автоматически. Ты сам меняешь её при необходимости.</div></div>
-<div class="card">
-<div class="form-group"><label>Текущий долг по кредитке</label><input type="number" inputmode="decimal" id="creditDebtInput" placeholder="160000"></div>
-<button class="primary-button" onclick="saveCreditDebt()">Сохранить сумму долга</button>
+
+<div class="page-title">Кредитка</div>
+
+<div class="page-subtitle">
+Контроль долга и несгораемого остатка
 </div>
+
+<div class="card credit-card">
+
+<div class="credit-title">Текущий долг</div>
+
+<div class="credit-debt" id="creditDebtPage">160 000 ₽</div>
+
+<div class="credit-text">
+Эта сумма не изменяется автоматически. Ты сам меняешь её при необходимости.
+</div>
+
+</div>
+
 <div class="card">
+
+<div class="form-group">
+<label>Текущий долг по кредитке</label>
+<input type="number" inputmode="decimal" id="creditDebtInput" placeholder="160000">
+</div>
+
+<button class="primary-button" onclick="saveCreditDebt()">
+Сохранить сумму долга
+</button>
+
+</div>
+
+<div class="card">
+
 <div class="card-title">Несгораемый остаток</div>
-<div style="font-size:32px;font-weight:800">40 000 ₽</div>
-<div class="credit-text">Эта сумма должна оставаться на балансе после основных и дополнительных доходов и расходов.</div>
-<div id="creditStatus" style="margin-top:15px;font-weight:700"></div>
+
+<div style="font-size:32px;font-weight:800">
+40 000 ₽
 </div>
+
+<div class="credit-text">
+Эта сумма должна оставаться на балансе после основных и дополнительных доходов и расходов.
+</div>
+
+<div id="creditStatus" style="margin-top:15px;font-weight:700"></div>
+
+</div>
+
 </section>
 
+
+<!-- =========================
+     НАСТРОЙКИ
+========================= -->
+
 <section class="screen" id="screen-settings">
+
 <div class="page-title">Настройки</div>
-<div class="page-subtitle">Резервная копия и перенос данных</div>
+
+<div class="page-subtitle">
+Резервная копия и перенос данных
+</div>
 
 <div class="card">
+
 <div class="card-title">💾 Сохранение данных</div>
+
 <p style="font-size:13px;color:var(--muted);line-height:1.5;margin-top:0">
 Все изменения в приложении сохраняются автоматически после каждой записи. Дополнительно приложение один раз в сутки отмечает актуальную резервную копию.
 </p>
+
 <div style="background:var(--accent);border-radius:13px;padding:12px;font-size:13px;line-height:1.5">
-<div style="font-weight:700">Последняя автоматическая копия</div>
-<div id="backupStatus" style="color:var(--muted);margin-top:3px">Проверка...</div>
-</div>
-<button class="secondary-button" onclick="exportData()">Скачать резервную копию сейчас</button>
+
+<div style="font-weight:700">
+Последняя автоматическая копия
 </div>
 
+<div id="backupStatus" style="color:var(--muted);margin-top:3px">
+Проверка...
+</div>
+
+</div>
+
+<button class="secondary-button" onclick="exportData()">
+Скачать резервную копию сейчас
+</button>
+
+</div>
+
+
 <div class="card">
+
 <div class="card-title">📥 Восстановление</div>
+
 <p style="font-size:13px;color:var(--muted);line-height:1.5;margin-top:0">
 Если очистил браузер или открыл приложение на новом устройстве, загрузи ранее сохранённый файл JSON.
 </p>
-<button class="primary-button" onclick="document.getElementById('importFile').click()">Загрузить резервную копию</button>
+
+<button class="primary-button" onclick="document.getElementById('importFile').click()">
+Загрузить резервную копию
+</button>
+
 <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importData(event)">
+
 </div>
 
+
 <div class="card">
+
 <div class="card-title">📱 Иконка приложения</div>
+
 <p style="font-size:13px;color:var(--muted);line-height:1.5;margin:0">
 Иконка уже встроена в эту версию файла. При добавлении страницы на главный экран браузер сможет использовать её как значок.
 </p>
+
 </div>
+
 
 <div class="card">
-<button class="secondary-button danger-button" onclick="clearAllData()">Удалить все данные</button>
+
+<button class="secondary-button danger-button" onclick="clearAllData()">
+Удалить все данные
+</button>
+
 </div>
+
 </section>
+
 </div>
+
+
+<!-- =========================
+     НИЖНЕЕ МЕНЮ
+========================= -->
 
 <nav class="bottom-nav">
-<button class="nav-button active" onclick="openScreen('home')"><span class="nav-icon">⌂</span>Главная</button>
-<button class="nav-button" onclick="openScreen('main')"><span class="nav-icon">💰</span>Основные</button>
-<button class="nav-button" onclick="openScreen('extra')"><span class="nav-icon">➕</span>Доп.</button>
-<button class="nav-button" onclick="openScreen('daily')"><span class="nav-icon">🛒</span>День</button>
-<button class="nav-button" onclick="openScreen('credit')"><span class="nav-icon">💳</span>Кредитка</button>
+
+<button class="nav-button active" onclick="openScreen('home')">
+<span class="nav-icon">⌂</span>
+Главная
+</button>
+
+<button class="nav-button" onclick="openScreen('main')">
+<span class="nav-icon">💰</span>
+Основные
+</button>
+
+<button class="nav-button" onclick="openScreen('extra')">
+<span class="nav-icon">➕</span>
+Доп.
+</button>
+
+<button class="nav-button" onclick="openScreen('daily')">
+<span class="nav-icon">🛒</span>
+День
+</button>
+
+<button class="nav-button" onclick="openScreen('weekly')">
+<span class="nav-icon">📅</span>
+Недели
+</button>
+
 </nav>
 
+
 <script>
-let data=JSON.parse(localStorage.getItem("myBudgetData"))||{main:[],extra:[],daily:[],creditDebt:160000};
+
+/* =====================================================
+   ЗАГРУЗКА ДАННЫХ
+===================================================== */
+
+let data=JSON.parse(localStorage.getItem("myBudgetData"))||{
+main:[],
+extra:[],
+daily:[],
+weekly:[],
+creditDebt:160000
+};
+
+
+/*
+   Если приложение обновлено со старой версии,
+   где массива weekly ещё не было,
+   просто создаём его.
+*/
+if(!Array.isArray(data.weekly)){
+data.weekly=[];
+}
+
+
+/* =====================================================
+   ОДНОРАЗОВОЕ УДАЛЕНИЕ СТАРОЙ ТЕСТОВОЙ ЗАПИСИ 350 ₽
+   
+   Удаляется только одна запись на 350 ₽
+   именно из раздела "Расходы за неделю".
+   
+   После первого выполнения ставится отметка,
+   поэтому будущие записи на 350 ₽ удаляться не будут.
+===================================================== */
+
+if(!localStorage.getItem("myBudgetOld350Removed")){
+
+const oldTestIndex=
+data.weekly.findIndex(
+item=>Number(item.amount)===350
+);
+
+if(oldTestIndex!==-1){
+
+data.weekly.splice(oldTestIndex,1);
+
+localStorage.setItem(
+"myBudgetData",
+JSON.stringify(data)
+);
+
+}
+
+localStorage.setItem(
+"myBudgetOld350Removed",
+"1"
+);
+
+}
+
+
 const SAFE_BALANCE=40000;
-let currentMonth=new Date();currentMonth.setDate(1);
-let mainType="income",extraType="income";
+
+let currentMonth=new Date();
+currentMonth.setDate(1);
+
+let mainType="income";
+let extraType="income";
+
+
+/* =====================================================
+   СОХРАНЕНИЕ
+===================================================== */
 
 function saveData(){
- localStorage.setItem("myBudgetData",JSON.stringify(data));
- // Автоматическая внутренняя резервная копия раз в сутки.
- autoDailyBackup();
+
+localStorage.setItem(
+"myBudgetData",
+JSON.stringify(data)
+);
+
+// Автоматическая внутренняя резервная копия раз в сутки.
+autoDailyBackup();
+
 }
+
+
+/* =====================================================
+   АВТОМАТИЧЕСКАЯ РЕЗЕРВНАЯ КОПИЯ
+===================================================== */
+
 function autoDailyBackup(){
- const today=new Date().toISOString().slice(0,10);
- const lastBackup=localStorage.getItem("myBudgetLastBackupDate");
- if(lastBackup!==today){
-   const backup={version:1,savedAt:new Date().toISOString(),data:data};
-   // Сохраняем копию внутри браузера.
-   localStorage.setItem("myBudgetAutoBackup",JSON.stringify(backup));
-   localStorage.setItem("myBudgetLastBackupDate",today);
-   // Пытаемся один раз в сутки скачать файл в папку загрузок.
-   // Если браузер запретит автоматическую загрузку, обычная работа приложения не пострадает.
-   downloadBackupFile(backup,true);
- }
+
+const today=new Date().toISOString().slice(0,10);
+
+const lastBackup=
+localStorage.getItem("myBudgetLastBackupDate");
+
+if(lastBackup!==today){
+
+const backup={
+version:1,
+savedAt:new Date().toISOString(),
+data:data
+};
+
+localStorage.setItem(
+"myBudgetAutoBackup",
+JSON.stringify(backup)
+);
+
+localStorage.setItem(
+"myBudgetLastBackupDate",
+today
+);
+
+// Пытаемся один раз в сутки скачать файл.
+downloadBackupFile(backup,true);
+
 }
+
+}
+
 
 function downloadBackupFile(backup,automatic=false){
- const file=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(file);
- const link=document.createElement("a");
- link.href=url;
- link.download="my-budget-backup-"+new Date().toISOString().slice(0,10)+".json";
- link.style.display="none";
- document.body.appendChild(link);
- try{link.click()}catch(e){}
- link.remove();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+const file=new Blob(
+[JSON.stringify(backup,null,2)],
+{type:"application/json"}
+);
+
+const url=URL.createObjectURL(file);
+
+const link=document.createElement("a");
+
+link.href=url;
+
+link.download=
+"my-budget-backup-"+
+new Date().toISOString().slice(0,10)+
+".json";
+
+link.style.display="none";
+
+document.body.appendChild(link);
+
+try{
+link.click();
+}catch(e){}
+
+link.remove();
+
+setTimeout(
+()=>URL.revokeObjectURL(url),
+1000
+);
+
 }
+
 
 function updateBackupStatus(){
- const status=document.getElementById("backupStatus");
- if(!status)return;
- const last=localStorage.getItem("myBudgetLastBackupDate");
- if(last){
-   const date=new Date(last+"T00:00:00");
-   status.textContent="Автоматическая копия создана: "+date.toLocaleDateString("ru-RU");
- }else{
-   status.textContent="Автоматическая копия ещё не создавалась.";
- }
+
+const status=
+document.getElementById("backupStatus");
+
+if(!status)return;
+
+const last=
+localStorage.getItem("myBudgetLastBackupDate");
+
+if(last){
+
+const date=
+new Date(last+"T00:00:00");
+
+status.textContent=
+"Автоматическая копия создана: "+
+date.toLocaleDateString("ru-RU");
+
+}else{
+
+status.textContent=
+"Автоматическая копия ещё не создавалась.";
+
 }
 
-function formatMoney(value){return new Intl.NumberFormat("ru-RU").format(Math.round(value))+" ₽"}
-function formatDate(date){return new Date(date).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})}
-function getMonthKey(date){const d=new Date(date);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
-function getCurrentMonthKey(){return getMonthKey(currentMonth)}
-function getMonthName(date){return date.toLocaleDateString("ru-RU",{month:"long",year:"numeric"})}
-function changeMonth(direction){currentMonth.setMonth(currentMonth.getMonth()+direction);updateAll()}
+}
+
+
+/* =====================================================
+   ФОРМАТЫ
+===================================================== */
+
+function formatMoney(value){
+
+return new Intl.NumberFormat("ru-RU")
+.format(Math.round(value))+
+" ₽";
+
+}
+
+
+function formatDate(date){
+
+return new Date(date)
+.toLocaleDateString(
+"ru-RU",
+{
+day:"2-digit",
+month:"2-digit"
+}
+);
+
+}
+
+
+function getMonthKey(date){
+
+const d=new Date(date);
+
+return d.getFullYear()+
+"-"+
+String(d.getMonth()+1).padStart(2,"0");
+
+}
+
+
+function getCurrentMonthKey(){
+
+return getMonthKey(currentMonth);
+
+}
+
+
+function getMonthName(date){
+
+return date.toLocaleDateString(
+"ru-RU",
+{
+month:"long",
+year:"numeric"
+}
+);
+
+}
+
+
+function changeMonth(direction){
+
+currentMonth.setMonth(
+currentMonth.getMonth()+direction
+);
+
+updateAll();
+
+}
+
+
+/* =====================================================
+   ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+===================================================== */
 
 function openScreen(name){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- const screen=document.getElementById("screen-"+name);if(screen)screen.classList.add("active");
- document.querySelectorAll(".nav-button").forEach(b=>b.classList.remove("active"));
- const navMap={home:0,main:1,extra:2,daily:3,credit:4};
- if(navMap[name]!==undefined)document.querySelectorAll(".nav-button")[navMap[name]].classList.add("active");
- updateAll();
+
+document
+.querySelectorAll(".screen")
+.forEach(
+s=>s.classList.remove("active")
+);
+
+const screen=
+document.getElementById(
+"screen-"+name
+);
+
+if(screen){
+screen.classList.add("active");
 }
+
+document
+.querySelectorAll(".nav-button")
+.forEach(
+b=>b.classList.remove("active")
+);
+
+
+/*
+   В нижнем меню теперь:
+   0 Главная
+   1 Основные
+   2 Доп.
+   3 День
+   4 Недели
+*/
+const navMap={
+home:0,
+main:1,
+extra:2,
+daily:3,
+weekly:4
+};
+
+if(navMap[name]!==undefined){
+
+document
+.querySelectorAll(".nav-button")
+[navMap[name]]
+.classList.add("active");
+
+}
+
+updateAll();
+
+}
+
+
+/* =====================================================
+   ОСНОВНЫЕ
+===================================================== */
 
 function setMainType(type){
- mainType=type;
- document.getElementById("mainIncomeButton").classList.toggle("active",type==="income");
- document.getElementById("mainExpenseButton").classList.toggle("active",type==="expense");
- document.getElementById("mainAddButton").textContent=type==="income"?"Добавить доход":"Добавить расход";
- document.getElementById("mainDescription").placeholder=type==="income"?"Например: зарплата":"Например: коммунальные";
+
+mainType=type;
+
+document
+.getElementById("mainIncomeButton")
+.classList
+.toggle(
+"active",
+type==="income"
+);
+
+document
+.getElementById("mainExpenseButton")
+.classList
+.toggle(
+"active",
+type==="expense"
+);
+
+document
+.getElementById("mainAddButton")
+.textContent=
+type==="income"
+?"Добавить доход"
+:"Добавить расход";
+
+document
+.getElementById("mainDescription")
+.placeholder=
+type==="income"
+?"Например: зарплата"
+:"Например: коммунальные";
+
 }
+
+
 function setExtraType(type){
- extraType=type;
- document.getElementById("extraIncomeButton").classList.toggle("active",type==="income");
- document.getElementById("extraExpenseButton").classList.toggle("active",type==="expense");
- document.getElementById("extraAddButton").textContent=type==="income"?"Добавить доход":"Добавить расход";
- document.getElementById("extraDescription").placeholder=type==="income"?"Например: подработка":"Например: покупка";
+
+extraType=type;
+
+document
+.getElementById("extraIncomeButton")
+.classList
+.toggle(
+"active",
+type==="income"
+);
+
+document
+.getElementById("extraExpenseButton")
+.classList
+.toggle(
+"active",
+type==="expense"
+);
+
+document
+.getElementById("extraAddButton")
+.textContent=
+type==="income"
+?"Добавить доход"
+:"Добавить расход";
+
+document
+.getElementById("extraDescription")
+.placeholder=
+type==="income"
+?"Например: подработка"
+:"Например: покупка";
+
 }
+
 
 function addMainEntry(){
- const date=document.getElementById("mainDate").value;
- const amount=Number(document.getElementById("mainAmount").value);
- const description=document.getElementById("mainDescription").value.trim();
- if(!date||!amount){alert("Укажи дату и сумму.");return}
- data.main.push({id:Date.now(),date,type:mainType,amount:Math.abs(amount),description:description||"Без описания"});
- saveData();document.getElementById("mainAmount").value="";document.getElementById("mainDescription").value="";updateAll();
+
+const date=
+document.getElementById("mainDate").value;
+
+const amount=
+Number(
+document.getElementById("mainAmount").value
+);
+
+const description=
+document.getElementById("mainDescription")
+.value
+.trim();
+
+if(!date||!amount){
+
+alert("Укажи дату и сумму.");
+
+return;
+
 }
+
+data.main.push({
+
+id:Date.now(),
+
+date,
+
+type:mainType,
+
+amount:Math.abs(amount),
+
+description:
+description||"Без описания"
+
+});
+
+saveData();
+
+document.getElementById("mainAmount").value="";
+document.getElementById("mainDescription").value="";
+
+updateAll();
+
+}
+
+
 function addExtraEntry(){
- const date=document.getElementById("extraDate").value;
- const amount=Number(document.getElementById("extraAmount").value);
- const description=document.getElementById("extraDescription").value.trim();
- if(!date||!amount){alert("Укажи дату и сумму.");return}
- data.extra.push({id:Date.now(),date,type:extraType,amount:Math.abs(amount),description:description||"Без описания"});
- saveData();document.getElementById("extraAmount").value="";document.getElementById("extraDescription").value="";updateAll();
+
+const date=
+document.getElementById("extraDate").value;
+
+const amount=
+Number(
+document.getElementById("extraAmount").value
+);
+
+const description=
+document.getElementById("extraDescription")
+.value
+.trim();
+
+if(!date||!amount){
+
+alert("Укажи дату и сумму.");
+
+return;
+
 }
+
+data.extra.push({
+
+id:Date.now(),
+
+date,
+
+type:extraType,
+
+amount:Math.abs(amount),
+
+description:
+description||"Без описания"
+
+});
+
+saveData();
+
+document.getElementById("extraAmount").value="";
+document.getElementById("extraDescription").value="";
+
+updateAll();
+
+}
+
+
 function deleteMainEntry(id){
- if(!confirm("Удалить эту запись?"))return;
- data.main=data.main.filter(item=>item.id!==id);saveData();updateAll();
+
+if(!confirm("Удалить эту запись?"))return;
+
+data.main=
+data.main.filter(
+item=>item.id!==id
+);
+
+saveData();
+
+updateAll();
+
 }
+
+
 function deleteExtraEntry(id){
- if(!confirm("Удалить эту запись?"))return;
- data.extra=data.extra.filter(item=>item.id!==id);saveData();updateAll();
+
+if(!confirm("Удалить эту запись?"))return;
+
+data.extra=
+data.extra.filter(
+item=>item.id!==id
+);
+
+saveData();
+
+updateAll();
+
 }
+
+
+/* =====================================================
+   СПИСКИ ОСНОВНЫХ И ДОПОЛНИТЕЛЬНЫХ
+===================================================== */
 
 function renderMainList(){
- const container=document.getElementById("mainList"),key=getCurrentMonthKey();
- const entries=data.main.filter(item=>getMonthKey(item.date)===key).sort((a,b)=>new Date(b.date)-new Date(a.date));
- let income=0,expense=0;
- entries.forEach(item=>item.type==="income"?income+=item.amount:expense+=item.amount);
- if(!entries.length){container.innerHTML='<div class="empty">За этот месяц записей пока нет</div>';return}
- container.innerHTML=`<div class="list-summary"><div class="list-summary-title">${getMonthName(currentMonth)}</div><div class="list-summary-value">${formatMoney(income-expense)}</div></div>
- ${entries.map(item=>`<div class="entry"><div class="entry-date">${formatDate(item.date)}</div><div class="entry-info"><div class="entry-description">${escapeHtml(item.description)}</div></div><div class="entry-amount ${item.type==="income"?"income":"expense"}">${item.type==="income"?"+":"−"} ${formatMoney(item.amount)}</div><button class="entry-delete" onclick="deleteMainEntry(${item.id})">×</button></div>`).join("")}`;
+
+const container=
+document.getElementById("mainList");
+
+const key=
+getCurrentMonthKey();
+
+const entries=
+data.main
+.filter(
+item=>getMonthKey(item.date)===key
+)
+.sort(
+(a,b)=>
+new Date(b.date)-new Date(a.date)
+);
+
+let income=0;
+let expense=0;
+
+entries.forEach(
+item=>
+item.type==="income"
+?income+=item.amount
+:expense+=item.amount
+);
+
+if(!entries.length){
+
+container.innerHTML=
+'<div class="empty">За этот месяц записей пока нет</div>';
+
+return;
+
 }
+
+container.innerHTML=
+
+`<div class="list-summary">
+<div class="list-summary-title">
+${getMonthName(currentMonth)}
+</div>
+<div class="list-summary-value">
+${formatMoney(income-expense)}
+</div>
+</div>
+
+${entries.map(item=>
+
+`<div class="entry">
+
+<div class="entry-date">
+${formatDate(item.date)}
+</div>
+
+<div class="entry-info">
+<div class="entry-description">
+${escapeHtml(item.description)}
+</div>
+</div>
+
+<div class="entry-amount ${item.type==="income"?"income":"expense"}">
+${item.type==="income"?"+":"−"} ${formatMoney(item.amount)}
+</div>
+
+<button class="entry-delete" onclick="deleteMainEntry(${item.id})">
+×
+</button>
+
+</div>`
+
+).join("")}`;
+
+}
+
+
 function renderExtraList(){
- const container=document.getElementById("extraList"),key=getCurrentMonthKey();
- const entries=data.extra.filter(item=>getMonthKey(item.date)===key).sort((a,b)=>new Date(b.date)-new Date(a.date));
- let income=0,expense=0;
- entries.forEach(item=>item.type==="income"?income+=item.amount:expense+=item.amount);
- if(!entries.length){container.innerHTML='<div class="empty">За этот месяц записей пока нет</div>';return}
- container.innerHTML=`<div class="list-summary"><div class="list-summary-title">${getMonthName(currentMonth)}</div><div class="list-summary-value">${formatMoney(income-expense)}</div></div>
- ${entries.map(item=>`<div class="entry"><div class="entry-date">${formatDate(item.date)}</div><div class="entry-info"><div class="entry-description">${escapeHtml(item.description)}</div></div><div class="entry-amount ${item.type==="income"?"income":"expense"}">${item.type==="income"?"+":"−"} ${formatMoney(item.amount)}</div><button class="entry-delete" onclick="deleteExtraEntry(${item.id})">×</button></div>`).join("")}`;
+
+const container=
+document.getElementById("extraList");
+
+const key=
+getCurrentMonthKey();
+
+const entries=
+data.extra
+.filter(
+item=>getMonthKey(item.date)===key
+)
+.sort(
+(a,b)=>
+new Date(b.date)-new Date(a.date)
+);
+
+let income=0;
+let expense=0;
+
+entries.forEach(
+item=>
+item.type==="income"
+?income+=item.amount
+:expense+=item.amount
+);
+
+if(!entries.length){
+
+container.innerHTML=
+'<div class="empty">За этот месяц записей пока нет</div>';
+
+return;
+
 }
+
+container.innerHTML=
+
+`<div class="list-summary">
+<div class="list-summary-title">
+${getMonthName(currentMonth)}
+</div>
+<div class="list-summary-value">
+${formatMoney(income-expense)}
+</div>
+</div>
+
+${entries.map(item=>
+
+`<div class="entry">
+
+<div class="entry-date">
+${formatDate(item.date)}
+</div>
+
+<div class="entry-info">
+<div class="entry-description">
+${escapeHtml(item.description)}
+</div>
+</div>
+
+<div class="entry-amount ${item.type==="income"?"income":"expense"}">
+${item.type==="income"?"+":"−"} ${formatMoney(item.amount)}
+</div>
+
+<button class="entry-delete" onclick="deleteExtraEntry(${item.id})">
+×
+</button>
+
+</div>`
+
+).join("")}`;
+
+}
+
+
+/* =====================================================
+   ПОВСЕДНЕВНЫЕ
+===================================================== */
 
 function addDailyEntry(){
- const amount=Number(document.getElementById("dailyAmount").value);
- const description=document.getElementById("dailyDescription").value.trim();
- if(!amount){alert("Укажи сумму.");return}
- data.daily.push({id:Date.now(),date:new Date().toISOString().split("T")[0],amount,description:description||"Без описания"});
- saveData();document.getElementById("dailyAmount").value="";document.getElementById("dailyDescription").value="";updateAll();
+
+const amount=
+Number(
+document.getElementById("dailyAmount").value
+);
+
+const description=
+document.getElementById("dailyDescription")
+.value
+.trim();
+
+if(!amount){
+
+alert("Укажи сумму.");
+
+return;
+
 }
+
+data.daily.push({
+
+id:Date.now(),
+
+date:
+new Date()
+.toISOString()
+.split("T")[0],
+
+amount,
+
+description:
+description||"Без описания"
+
+});
+
+saveData();
+
+document.getElementById("dailyAmount").value="";
+document.getElementById("dailyDescription").value="";
+
+updateAll();
+
+}
+
+
 function deleteDailyEntry(id){
- if(!confirm("Удалить эту запись?"))return;
- data.daily=data.daily.filter(item=>item.id!==id);saveData();updateAll();
+
+if(!confirm("Удалить эту запись?"))return;
+
+data.daily=
+data.daily.filter(
+item=>item.id!==id
+);
+
+saveData();
+
+updateAll();
+
 }
-function getDailyTotal(){return data.daily.reduce((sum,item)=>sum+Number(item.amount),0)}
+
+
+function getDailyTotal(){
+
+return data.daily.reduce(
+(sum,item)=>
+sum+Number(item.amount),
+0
+);
+
+}
+
+
 function renderDaily(){
- const total=getDailyTotal(),el=document.getElementById("dailyTotal");
- el.textContent=formatMoney(total);el.className="daily-total "+(total>0?"positive":total<0?"negative":"");
- const list=document.getElementById("dailyList"),entries=[...data.daily].sort((a,b)=>new Date(b.date)-new Date(a.date));
- if(!entries.length){list.innerHTML='<div class="empty">Записей пока нет</div>';return}
- list.innerHTML=entries.map(item=>`<div class="daily-entry"><div class="daily-entry-date">${formatDate(item.date)}</div><div class="daily-entry-description">${escapeHtml(item.description)}</div><div class="daily-entry-amount" style="color:${item.amount>=0?"var(--green)":"var(--red)"}">${item.amount>=0?"+":""}${formatMoney(item.amount)}</div><button class="entry-delete" onclick="deleteDailyEntry(${item.id})">×</button></div>`).join("");
+
+const total=
+getDailyTotal();
+
+const el=
+document.getElementById("dailyTotal");
+
+el.textContent=
+formatMoney(total);
+
+el.className=
+"daily-total "+
+(
+total>0
+?"positive"
+:total<0
+?"negative"
+:""
+);
+
+const list=
+document.getElementById("dailyList");
+
+const entries=
+[...data.daily]
+.sort(
+(a,b)=>
+new Date(b.date)-new Date(a.date)
+);
+
+if(!entries.length){
+
+list.innerHTML=
+'<div class="empty">Записей пока нет</div>';
+
+return;
+
 }
+
+list.innerHTML=
+
+entries.map(item=>
+
+`<div class="daily-entry">
+
+<div class="daily-entry-date">
+${formatDate(item.date)}
+</div>
+
+<div class="daily-entry-description">
+${escapeHtml(item.description)}
+</div>
+
+<div class="daily-entry-amount"
+style="color:${item.amount>=0?"var(--green)":"var(--red)"}">
+
+${item.amount>=0?"+":""}${formatMoney(item.amount)}
+
+</div>
+
+<button class="entry-delete" onclick="deleteDailyEntry(${item.id})">
+×
+</button>
+
+</div>`
+
+).join("");
+
+}
+
+
+/* =====================================================
+   НЕДЕЛИ
+===================================================== */
+
+/*
+   Распределение месяца:
+
+   1 неделя — дни 1–7
+   2 неделя — дни 8–14
+   3 неделя — дни 15–21
+   4 неделя — дни 22–28
+   5 неделя — с 29 числа до конца месяца
+
+   В интерфейсе эти даты НЕ показываются.
+*/
+
+function getWeekNumber(date){
+
+const day=
+new Date(date).getDate();
+
+if(day<=7)return 1;
+if(day<=14)return 2;
+if(day<=21)return 3;
+if(day<=28)return 4;
+
+return 5;
+
+}
+
+
+/*
+   Возвращает записи конкретной недели
+   выбранного месяца.
+*/
+
+function getWeeklyEntries(week){
+
+const key=
+getCurrentMonthKey();
+
+return data.weekly
+.filter(item=>
+getMonthKey(item.date)===key &&
+Number(item.week)===Number(week)
+)
+.sort(
+(a,b)=>
+new Date(b.date)-new Date(a.date)
+);
+
+}
+
+
+function getWeeklyTotal(week){
+
+return getWeeklyEntries(week)
+.reduce(
+(sum,item)=>
+sum+Number(item.amount),
+0
+);
+
+}
+
+
+/*
+   Добавление расхода в выбранную неделю.
+   Пользователь сам выбирает дату.
+   По дате программа определяет неделю.
+*/
+function addWeeklyEntry(selectedWeek){
+
+const date=
+document.getElementById(
+"weekDate"+selectedWeek
+).value;
+
+const amount=
+Number(
+document.getElementById(
+"weekAmount"+selectedWeek
+).value
+);
+
+const description=
+document.getElementById(
+"weekDescription"+selectedWeek
+).value
+.trim();
+
+if(!date||!amount){
+
+alert("Укажи дату и сумму.");
+
+return;
+
+}
+
+
+/*
+   Проверяем, что дата относится
+   к выбранному месяцу.
+*/
+if(getMonthKey(date)!==getCurrentMonthKey()){
+
+alert(
+"Дата должна относиться к выбранному месяцу: "+
+getMonthName(currentMonth)+"."
+);
+
+return;
+
+}
+
+
+/*
+   Определяем неделю автоматически.
+*/
+const week=
+getWeekNumber(date);
+
+
+/*
+   Если пользователь открыл, например,
+   первую неделю, но выбрал дату из второй —
+   не записываем её не туда.
+*/
+if(week!==selectedWeek){
+
+alert(
+"Эта дата относится к другой неделе.\n\n"+
+"Выбери дату из выбранной недели."
+);
+
+return;
+
+}
+
+
+data.weekly.push({
+
+id:Date.now(),
+
+date,
+
+week:selectedWeek,
+
+amount:Math.abs(amount),
+
+description:
+description||"Без описания"
+
+});
+
+saveData();
+
+
+document.getElementById(
+"weekAmount"+selectedWeek
+).value="";
+
+document.getElementById(
+"weekDescription"+selectedWeek
+).value="";
+
+updateAll();
+
+}
+
+
+/*
+   Удаление недельного расхода.
+*/
+function deleteWeeklyEntry(id){
+
+if(!confirm("Удалить эту запись?"))return;
+
+data.weekly=
+data.weekly.filter(
+item=>item.id!==id
+);
+
+saveData();
+
+updateAll();
+
+}
+
+
+/*
+   Показываем подробности только
+   на странице «Расходы за неделю».
+*/
+function renderWeekly(){
+
+for(let week=1;week<=5;week++){
+
+const total=
+getWeeklyTotal(week);
+
+const totalElement=
+document.getElementById(
+"weekTotal"+week
+);
+
+totalElement.textContent=
+formatMoney(total);
+
+const list=
+document.getElementById(
+"weekList"+week
+);
+
+const entries=
+getWeeklyEntries(week);
+
+if(!entries.length){
+
+list.innerHTML=
+'<div class="week-empty">Расходов пока нет</div>';
+
+continue;
+
+}
+
+list.innerHTML=
+entries.map(item=>
+
+`<div class="entry">
+
+<div class="entry-date">
+${formatDate(item.date)}
+</div>
+
+<div class="entry-info">
+<div class="entry-description">
+${escapeHtml(item.description)}
+</div>
+</div>
+
+<div class="entry-amount expense">
+− ${formatMoney(item.amount)}
+</div>
+
+<button class="entry-delete" onclick="deleteWeeklyEntry(${item.id})">
+×
+</button>
+
+</div>`
+
+).join("");
+
+}
+
+}
+
+
+/*
+   Устанавливаем правильный месяц
+   для дат в разделе недель.
+*/
+function setWeeklyDates(){
+
+for(let week=1;week<=5;week++){
+
+const input=
+document.getElementById(
+"weekDate"+week
+);
+
+if(!input)continue;
+
+
+/*
+   Если текущая дата подходит к выбранному
+   месяцу — оставляем её.
+   Иначе ставим первый день выбранного месяца.
+*/
+const current=
+input.value;
+
+if(
+!current ||
+getMonthKey(current)!==
+getCurrentMonthKey()
+){
+
+let day;
+
+if(week===1){
+day=1;
+}
+else if(week===2){
+day=8;
+}
+else if(week===3){
+day=15;
+}
+else if(week===4){
+day=22;
+}
+else{
+day=29;
+}
+
+
+/*
+   Проверяем существование 29 числа.
+   Если в месяце только 28 дней,
+   для пятой недели ставим последний день.
+*/
+const year=
+currentMonth.getFullYear();
+
+const month=
+currentMonth.getMonth();
+
+const lastDay=
+new Date(
+year,
+month+1,
+0
+).getDate();
+
+if(day>lastDay){
+day=lastDay;
+}
+
+input.value=
+year+
+"-"+
+String(month+1).padStart(2,"0")+
+"-"+
+String(day).padStart(2,"0");
+
+}
+
+}
+
+}
+
+
+/* =====================================================
+   ОБЩИЙ БЮДЖЕТ
+===================================================== */
 
 function calculateBudget(){
- const key=getCurrentMonthKey();let income=0,expense=0;
- data.main.forEach(item=>{if(getMonthKey(item.date)===key)item.type==="income"?income+=item.amount:expense+=item.amount});
- data.extra.forEach(item=>{if(getMonthKey(item.date)===key)item.type==="income"?income+=item.amount:expense+=item.amount});
- return{income,expense,balance:income-expense};
+
+const key=
+getCurrentMonthKey();
+
+let income=0;
+let expense=0;
+
+
+/* Основные */
+data.main.forEach(item=>{
+
+if(getMonthKey(item.date)===key){
+
+if(item.type==="income"){
+income+=item.amount;
+}else{
+expense+=item.amount;
 }
+
+}
+
+});
+
+
+/* Дополнительные */
+data.extra.forEach(item=>{
+
+if(getMonthKey(item.date)===key){
+
+if(item.type==="income"){
+income+=item.amount;
+}else{
+expense+=item.amount;
+}
+
+}
+
+});
+
+
+/*
+   ВАЖНО:
+   Расходы по неделям тоже входят
+   в общий расход.
+*/
+data.weekly.forEach(item=>{
+
+if(getMonthKey(item.date)===key){
+
+expense+=Number(item.amount);
+
+}
+
+});
+
+
+return{
+income,
+expense,
+balance:income-expense
+};
+
+}
+
+
+/* =====================================================
+   СУММЫ НЕДЕЛЬ ДЛЯ ГЛАВНОЙ
+===================================================== */
+
+function renderHomeWeekSummary(){
+
+const container=
+document.getElementById(
+"homeWeekSummary"
+);
+
+if(!container)return;
+
+let html="";
+
+const names=[
+"Первая неделя",
+"Вторая неделя",
+"Третья неделя",
+"Четвёртая неделя",
+"Пятая неделя"
+];
+
+for(let week=1;week<=5;week++){
+
+const total=
+getWeeklyTotal(week);
+
+html+=
+
+`<div class="week-summary-row">
+
+<div class="week-summary-name">
+${names[week-1]}
+</div>
+
+<div class="week-summary-value">
+${formatMoney(total)}
+</div>
+
+</div>`;
+
+}
+
+container.innerHTML=html;
+
+}
+
+
+/* =====================================================
+   ГЛАВНАЯ
+===================================================== */
+
 function updateHome(){
- const result=calculateBudget();
- document.getElementById("homeMonth").textContent=getMonthName(currentMonth);
- document.getElementById("headerMonth").textContent=getMonthName(currentMonth);
- document.getElementById("incomeValue").textContent=formatMoney(result.income);
- document.getElementById("expenseValue").textContent=formatMoney(result.expense);
- const balance=document.getElementById("balanceValue");balance.textContent=formatMoney(result.balance);balance.className="balance-value "+(result.balance>=0?"positive":"negative");
- document.getElementById("creditDebt").textContent=formatMoney(data.creditDebt);
- document.getElementById("creditDebtPage").textContent=formatMoney(data.creditDebt);
- const aboveSafe=result.balance-SAFE_BALANCE,creditAvailable=document.getElementById("creditAvailable");
- if(aboveSafe>=0){creditAvailable.textContent="Сверх несгораемого остатка: "+formatMoney(aboveSafe);creditAvailable.style.color="var(--green)"}
- else{creditAvailable.textContent="До несгораемого остатка не хватает: "+formatMoney(Math.abs(aboveSafe));creditAvailable.style.color="var(--red)"}
- document.getElementById("homeDaily").textContent=formatMoney(getDailyTotal());
- updateCreditStatus();
+
+const result=
+calculateBudget();
+
+document.getElementById(
+"homeMonth"
+).textContent=
+getMonthName(currentMonth);
+
+document.getElementById(
+"headerMonth"
+).textContent=
+getMonthName(currentMonth);
+
+document.getElementById(
+"incomeValue"
+).textContent=
+formatMoney(result.income);
+
+document.getElementById(
+"expenseValue"
+).textContent=
+formatMoney(result.expense);
+
+
+const balance=
+document.getElementById(
+"balanceValue"
+);
+
+balance.textContent=
+formatMoney(result.balance);
+
+balance.className=
+"balance-value "+
+(
+result.balance>=0
+?"positive"
+:"negative"
+);
+
+
+document.getElementById(
+"creditDebt"
+).textContent=
+formatMoney(data.creditDebt);
+
+document.getElementById(
+"creditDebtPage"
+).textContent=
+formatMoney(data.creditDebt);
+
+
+const aboveSafe=
+result.balance-SAFE_BALANCE;
+
+const creditAvailable=
+document.getElementById(
+"creditAvailable"
+);
+
+
+if(aboveSafe>=0){
+
+creditAvailable.textContent=
+"Сверх несгораемого остатка: "+
+formatMoney(aboveSafe);
+
+creditAvailable.style.color=
+"var(--green)";
+
+}else{
+
+creditAvailable.textContent=
+"До несгораемого остатка не хватает: "+
+formatMoney(Math.abs(aboveSafe));
+
+creditAvailable.style.color=
+"var(--red)";
+
 }
+
+
+document.getElementById(
+"homeDaily"
+).textContent=
+formatMoney(getDailyTotal());
+
+
+/*
+   Показываем на главной
+   только суммы по неделям.
+*/
+renderHomeWeekSummary();
+
+updateCreditStatus();
+
+}
+
+
+/* =====================================================
+   КРЕДИТКА
+===================================================== */
+
 function saveCreditDebt(){
- const amount=Number(document.getElementById("creditDebtInput").value);
- if(isNaN(amount)||amount<0){alert("Укажи корректную сумму.");return}
- data.creditDebt=amount;saveData();document.getElementById("creditDebtInput").value="";updateAll();
+
+const amount=
+Number(
+document.getElementById(
+"creditDebtInput"
+).value
+);
+
+if(isNaN(amount)||amount<0){
+
+alert("Укажи корректную сумму.");
+
+return;
+
 }
+
+data.creditDebt=amount;
+
+saveData();
+
+document.getElementById(
+"creditDebtInput"
+).value="";
+
+updateAll();
+
+}
+
+
 function updateCreditStatus(){
- const difference=calculateBudget().balance-SAFE_BALANCE,element=document.getElementById("creditStatus");
- if(difference>=0){element.textContent="✓ Несгораемый остаток сохраняется. Сверх него: "+formatMoney(difference);element.style.color="var(--green)"}
- else{element.textContent="⚠ До несгораемого остатка не хватает "+formatMoney(Math.abs(difference));element.style.color="var(--red)"}
+
+const difference=
+calculateBudget().balance-
+SAFE_BALANCE;
+
+const element=
+document.getElementById(
+"creditStatus"
+);
+
+
+if(difference>=0){
+
+element.textContent=
+"✓ Несгораемый остаток сохраняется. Сверх него: "+
+formatMoney(difference);
+
+element.style.color=
+"var(--green)";
+
+}else{
+
+element.textContent=
+"⚠ До несгораемого остатка не хватает "+
+formatMoney(Math.abs(difference));
+
+element.style.color=
+"var(--red)";
+
 }
-function escapeHtml(text){const div=document.createElement("div");div.textContent=text;return div.innerHTML}
+
+}
+
+
+/* =====================================================
+   БЕЗОПАСНЫЙ ВЫВОД ТЕКСТА
+===================================================== */
+
+function escapeHtml(text){
+
+const div=
+document.createElement("div");
+
+div.textContent=text;
+
+return div.innerHTML;
+
+}
+
+
+/* =====================================================
+   ЭКСПОРТ
+===================================================== */
 
 function exportData(){
- const backup={version:1,savedAt:new Date().toISOString(),data:data};
- downloadBackupFile(backup,false);
- localStorage.setItem("myBudgetLastBackupDate",new Date().toISOString().slice(0,10));
- localStorage.setItem("myBudgetAutoBackup",JSON.stringify(backup));
- updateBackupStatus();
+
+const backup={
+version:1,
+savedAt:new Date().toISOString(),
+data:data
+};
+
+downloadBackupFile(
+backup,
+false
+);
+
+localStorage.setItem(
+"myBudgetLastBackupDate",
+new Date().toISOString().slice(0,10)
+);
+
+localStorage.setItem(
+"myBudgetAutoBackup",
+JSON.stringify(backup)
+);
+
+updateBackupStatus();
+
 }
+
+
+/* =====================================================
+   ИМПОРТ
+===================================================== */
+
 function importData(event){
- const file=event.target.files[0];if(!file)return;
- const reader=new FileReader();
- reader.onload=function(e){
-   try{
-     const imported=JSON.parse(e.target.result);
-     const restored=imported && imported.data ? imported.data : imported;
-     if(!restored || typeof restored!=="object" || !Array.isArray(restored.main) || !Array.isArray(restored.extra) || !Array.isArray(restored.daily)) throw new Error();
-     data=restored;
-     if(data.creditDebt===undefined)data.creditDebt=160000;
-     saveData();
-     updateAll();
-     updateBackupStatus();
-     alert("Данные успешно восстановлены.");
-   }catch{
-     alert("Не удалось восстановить данные. Выбери резервную копию бюджета.");
-   }
-   event.target.value="";
- };
- reader.readAsText(file);
+
+const file=
+event.target.files[0];
+
+if(!file)return;
+
+const reader=
+new FileReader();
+
+reader.onload=function(e){
+
+try{
+
+const imported=
+JSON.parse(e.target.result);
+
+const restored=
+imported && imported.data
+?imported.data
+:imported;
+
+
+/*
+   Проверяем старые обязательные массивы.
+*/
+if(
+!restored ||
+typeof restored!=="object" ||
+!Array.isArray(restored.main) ||
+!Array.isArray(restored.extra) ||
+!Array.isArray(restored.daily)
+){
+
+throw new Error();
+
 }
+
+
+/*
+   Для старой резервной копии,
+   где недель ещё не было,
+   создаём пустой массив.
+*/
+if(!Array.isArray(restored.weekly)){
+restored.weekly=[];
+}
+
+
+data=restored;
+
+
+if(data.creditDebt===undefined){
+data.creditDebt=160000;
+}
+
+
+saveData();
+
+updateAll();
+
+updateBackupStatus();
+
+alert(
+"Данные успешно восстановлены."
+);
+
+}catch{
+
+alert(
+"Не удалось восстановить данные. Выбери резервную копию бюджета."
+);
+
+}
+
+event.target.value="";
+
+};
+
+reader.readAsText(file);
+
+}
+
+
+/* =====================================================
+   УДАЛЕНИЕ ВСЕХ ДАННЫХ
+===================================================== */
+
 function clearAllData(){
- if(!confirm("ВНИМАНИЕ!\n\nВсе записи бюджета будут удалены.\n\nПродолжить?"))return;
- data={main:[],extra:[],daily:[],creditDebt:160000};saveData();updateAll();
+
+if(
+!confirm(
+"ВНИМАНИЕ!\n\n"+
+"Все записи бюджета будут удалены.\n\n"+
+"Продолжить?"
+)
+)return;
+
+
+data={
+main:[],
+extra:[],
+daily:[],
+weekly:[],
+creditDebt:160000
+};
+
+saveData();
+
+updateAll();
+
 }
+
+
+/* =====================================================
+   ДАТЫ
+===================================================== */
+
 function setDefaultDates(){
- const today=new Date().toISOString().split("T")[0];
- document.querySelectorAll('input[type="date"]').forEach(input=>{if(!input.value)input.value=today});
+
+const today=
+new Date()
+.toISOString()
+.split("T")[0];
+
+document
+.querySelectorAll(
+'input[type="date"]'
+)
+.forEach(
+input=>{
+if(!input.value){
+input.value=today;
 }
-function updateAll(){updateHome();renderMainList();renderExtraList();renderDaily();updateCreditStatus();updateBackupStatus()}
-setDefaultDates();setMainType("income");setExtraType("income");autoDailyBackup();updateAll();
+}
+);
+
+
+/*
+   Отдельно устанавливаем даты
+   для недель с учётом выбранного месяца.
+*/
+setWeeklyDates();
+
+}
+
+
+/* =====================================================
+   ОБНОВЛЕНИЕ ВСЕГО ПРИЛОЖЕНИЯ
+===================================================== */
+
+function updateAll(){
+
+updateHome();
+
+renderMainList();
+
+renderExtraList();
+
+renderDaily();
+
+renderWeekly();
+
+updateCreditStatus();
+
+updateBackupStatus();
+
+setWeeklyDates();
+
+}
+
+
+/* =====================================================
+   ЗАПУСК
+===================================================== */
+
+setDefaultDates();
+
+setMainType("income");
+
+setExtraType("income");
+
+autoDailyBackup();
+
+updateAll();
+
 </script>
+
 </body>
 </html>
